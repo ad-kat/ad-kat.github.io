@@ -32,12 +32,12 @@ export default function Nav() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a href="#top" className="flex items-center gap-2 font-mono text-sm text-ink" onClick={() => setOpen(false)}>
+        <a href="#top" className="flex items-center gap-2 text-sm font-semibold text-ink" onClick={() => setOpen(false)}>
           <img src="/crest.png" alt="" className="h-8 w-8 object-contain" />
           <span className="hidden sm:inline text-mute">adri-katyayan</span>
         </a>
 
-        <ul className="hidden items-center gap-6 font-mono text-xs uppercase tracking-wider text-mute md:flex">
+        <ul className="hidden items-center gap-6 text-xs font-medium uppercase tracking-wider text-mute md:flex">
           {links.map((l) => (
             <li key={l.id}>
               <a href={`#${l.id}`} className="transition-colors hover:text-ink">
@@ -71,7 +71,7 @@ export default function Nav() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-line font-mono text-sm uppercase tracking-wider text-mute md:hidden"
+            className="overflow-hidden border-t border-line text-sm font-medium uppercase tracking-wider text-mute md:hidden"
           >
             {links.map((l) => (
               <li key={l.id} className="border-b border-line last:border-b-0">

@@ -1,13 +1,5 @@
-import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { projects, projectTags, profile } from '../data/data.js'
-
-const tagStyle = {
-  'AI/ML': 'border-violet/40 text-violet',
-  Systems: 'border-pink/40 text-pink',
-  Health: 'border-plum/40 text-plum',
-  Web: 'border-orchid/40 text-orchid',
-}
+import { motion } from 'framer-motion'
+import { projects, profile } from '../data/data.js'
 
 const GitHubIcon = () => (
   <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor" aria-label="GitHub">
@@ -15,100 +7,56 @@ const GitHubIcon = () => (
   </svg>
 )
 
+const Row = ({ label, children }) => (
+  <div className="mt-3">
+    <span className="text-xs font-semibold uppercase tracking-widest text-violet">{label} </span>
+    <span className="text-sm text-mute leading-relaxed">{children}</span>
+  </div>
+)
+
 export default function Projects() {
-  const [active, setActive] = useState('All')
-
-  const filtered = useMemo(
-    () => (active === 'All' ? projects : projects.filter((p) => p.tags.includes(active))),
-    [active]
-  )
-
   return (
     <section id="projects" className="mx-auto max-w-7xl px-6 py-20">
-      <p className="font-mono text-xs uppercase tracking-widest text-orchid">selected work</p>
+      <p className="text-xs font-semibold uppercase tracking-widest text-orchid">selected work</p>
       <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">Projects</h2>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        {projectTags.map((t) => (
-          <button
-            key={t}
-            onClick={() => setActive(t)}
-            className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors ${
-              active === t
-                ? 'border-violet bg-violet/10 text-violet'
-                : 'border-line text-mute hover:border-mute hover:text-ink'
-            }`}
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        {projects.map((p) => (
+          <motion.div
+            key={p.title}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4 }}
+            className="rounded-lg border border-line bg-panel p-6 transition-colors hover:border-orchid/50"
           >
-            {t}
-          </button>
+            {p.domains && (
+              <p className="text-xs text-orchid">{p.domains}</p>
+            )}
+
+            <div className="mt-1 flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <h3 className="font-display text-lg font-medium text-ink">{p.title}</h3>
+                {p.github && (
+                  <a href={p.github} target="_blank" rel="noreferrer" title="GitHub" className="shrink-0 text-violet hover:text-ink transition-colors">
+                    <GitHubIcon />
+                  </a>
+                )}
+              </div>
+              <span className="shrink-0 rounded-md border border-line bg-panel2 px-2 py-1 font-mono text-xs font-medium text-orchid">
+                {p.metric}
+              </span>
+            </div>
+
+            <Row label="Problem.">{p.problem}</Row>
+            <Row label="Implementation.">{p.implementation}</Row>
+            <Row label="Results.">{p.results}</Row>
+            <Row label="Stack.">{p.stack}</Row>
+          </motion.div>
         ))}
       </div>
 
-      <motion.div layout className="mt-8 grid gap-5 sm:grid-cols-2">
-        <AnimatePresence mode="popLayout">
-          {filtered.map((p) => (
-            <motion.div
-              layout
-              key={p.title}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.3 }}
-              className="group rounded-lg border border-line bg-panel p-6 transition-colors hover:border-orchid/50"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-display text-lg font-medium text-ink">{p.title}</h3>
-                  {p.github && (
-                    <a href={p.github} target="_blank" rel="noreferrer" title="GitHub Repository" className="text-violet hover:text-ink transition-colors">
-                      <GitHubIcon />
-                    </a>
-                  )}
-                </div>
-                <span className="shrink-0 rounded-md border border-line bg-panel2 px-2 py-1 font-mono text-xs text-orchid">
-                  {p.metric}
-                </span>
-              </div>
-
-              <p className="mt-1 font-mono text-xs text-mute">{p.stack}</p>
-
-              {p.gif && (
-                <img
-                  src={p.gif}
-                  alt={`${p.title} demo`}
-                  className="mt-3 w-full rounded-md border border-line object-cover"
-                  loading="lazy"
-                />
-              )}
-
-              <ul className="mt-4 space-y-1.5">
-                {p.bullets.map((b) => (
-                  <li key={b} className="flex gap-2 text-sm text-mute">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-line" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-5 flex items-center justify-between">
-                <div className="flex flex-wrap gap-1.5">
-                  {p.tags.map((t) => (
-                    <span
-                      key={t}
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-xs ${tagStyle[t]}`}
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <span className="font-mono text-xs text-mute">{p.period}</span>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-
-      <p className="mt-6 font-mono text-xs text-mute">
+      <p className="mt-6 text-xs text-mute">
         full source on{' '}
         <a href={profile.github} target="_blank" rel="noreferrer" className="text-violet hover:underline">
           github.com/ad-kat

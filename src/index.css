@@ -8,18 +8,18 @@
    hues across the violet -> orchid -> pink -> plum -> lilac range — no
    orange, no maroon, no blue. */
 :root {
-  --c-canvas: 251 247 239;   /* #FBF7EF — cream page */
-  --c-panel: 255 252 245;    /* #FFFCF5 — cards */
-  --c-panel2: 243 235 220;   /* #F3EBDC — alternate sections */
-  --c-line: 215 205 189;     /* #D7CDBD — borders */
-  --c-ink: 34 31 28;
-  --c-mute: 98 92 85;
+  --c-canvas: 250 248 243;   /* #FAF8F3 — cream page */
+  --c-panel: 255 255 255;    /* #FFFFFF — cards */
+  --c-panel2: 240 236 229;   /* #F0ECE5 — alternate sections */
+  --c-line: 226 220 211;     /* #E2DCD3 — borders */
+  --c-ink: 40 38 49;         /* #282631 — body text */
+  --c-mute: 100 95 110;
 
-  --c-violet: 128 64 120;
-  --c-orchid: 128 64 120;
-  --c-pink: 128 64 120;
-  --c-plum: 128 64 120;
-  --c-lilac: 128 64 120;
+  --c-violet: 67 39 79;      /* #43274F — primary headings / buttons */
+  --c-orchid: 118 85 141;    /* #76558D — accent */
+  --c-pink: 118 85 141;
+  --c-plum: 67 39 79;
+  --c-lilac: 118 85 141;
 
   --c-gold: 140 101 25;      /* #8C6519 — accessible gold text */
   --c-gold-soft: 218 182 93; /* #DAB65D — crest/detail fill */
@@ -55,7 +55,8 @@ html {
 body {
   background-color: rgb(var(--c-canvas));
   color: rgb(var(--c-ink));
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 17px;
   -webkit-font-smoothing: antialiased;
 }
 

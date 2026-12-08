@@ -4,11 +4,11 @@ import { publications, profile } from '../data/data.js'
 export default function Publications() {
   return (
     <section id="publications" className="mx-auto max-w-7xl px-6 py-20">
-      <p className="font-mono text-xs uppercase tracking-widest text-plum">research</p>
-      <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">Publications</h2>
+      <p className="text-xs font-semibold uppercase tracking-widest text-plum">research</p>
+      <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">Research and Publications</h2>
       <p className="mt-3 max-w-6xl text-sm text-mute">
-        Peer-reviewed work on tele-audiology and AI-assisted ear-disease screening, written with an ENT
-        research group in Lucknow, India, during and after the COVID era.
+        Peer-reviewed research on tele-audiology and AI-assisted ear-disease screening, conducted in
+        collaboration with an ENT research group in Lucknow, India.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -16,17 +16,17 @@ export default function Publications() {
           href={profile.orcid}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-line bg-panel px-3 py-1.5 font-mono text-xs text-mute transition-colors hover:border-violet hover:text-violet"
+          className="rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-mute transition-colors hover:border-violet hover:text-violet"
         >
-          ORCID ↗
+          ORCID
         </a>
         <a
           href={profile.researchgate}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-line bg-panel px-3 py-1.5 font-mono text-xs text-mute transition-colors hover:border-violet hover:text-violet"
+          className="rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-mute transition-colors hover:border-violet hover:text-violet"
         >
-          ResearchGate ↗
+          ResearchGate
         </a>
       </div>
 
@@ -46,14 +46,23 @@ export default function Publications() {
                 href={pub.doi}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 font-mono text-xs text-violet hover:underline"
+                className="shrink-0 text-xs text-violet hover:underline"
               >
-                view doi →
+                view doi
               </a>
             </div>
-            <p className="mt-1 font-mono text-xs text-mute">
+            <p className="mt-1 text-xs text-mute">
               {pub.venue} · {pub.date}
             </p>
+            {pub.contribution && (
+              <p className="mt-2 text-sm text-mute">
+                <span className="text-xs font-semibold uppercase tracking-widest text-violet">My contribution. </span>
+                {pub.contribution}
+              </p>
+            )}
+            {pub.summary && (
+              <p className="mt-2 text-sm text-mute leading-relaxed">{pub.summary}</p>
+            )}
           </motion.div>
         ))}
       </div>

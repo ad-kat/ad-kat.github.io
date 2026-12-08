@@ -21,8 +21,9 @@ export default {
       borderRadius: { md: '0', lg: '0', full: '0' },
       fontFamily: {
         display: ['"Times New Roman"', 'Times', 'serif'],
-        body: ['"Times New Roman"', 'Times', 'serif'],
-        mono: ['"Times New Roman"', 'Times', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"DM Mono"', '"Courier New"', 'monospace'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
     },
   },

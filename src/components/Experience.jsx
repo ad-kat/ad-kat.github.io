@@ -17,7 +17,7 @@ export default function Experience() {
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="font-mono text-xs uppercase tracking-widest text-violet"
+        className="text-xs font-semibold uppercase tracking-widest text-violet"
       >
         work
       </motion.p>
@@ -48,32 +48,43 @@ export default function Experience() {
               className="flex w-full items-start justify-between gap-3 text-left"
             >
               <div>
-                <p className="font-mono text-xs text-mute">{job.period}</p>
+                <p className="text-xs text-mute">{job.period}</p>
                 <h3 className="mt-0.5 font-display text-xl font-medium text-ink">{job.company}</h3>
-                <p className="font-mono text-xs text-pink">{job.role} · {job.location}</p>
+                <p className="text-xs text-orchid">{job.role} · {job.location}</p>
               </div>
-              <span className="mt-2 shrink-0 font-mono text-xs text-mute select-none">
+              <span className="mt-2 shrink-0 text-xs text-mute select-none">
                 {open[job.company] ? '▲' : '▼'}
               </span>
             </button>
 
             <AnimatePresence initial={false}>
               {open[job.company] && (
-                <motion.ul
-                  key="bullets"
+                <motion.div
+                  key="body"
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="mt-3 space-y-1.5 overflow-hidden"
+                  className="overflow-hidden"
                 >
-                  {job.bullets.map((b) => (
-                    <li key={b} className="flex gap-2 text-sm text-mute">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-line" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </motion.ul>
+                  <ul className="mt-3 space-y-1.5">
+                    {job.bullets.map((b) => (
+                      <li key={b} className="flex gap-2 text-sm text-mute">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-line" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {job.tags && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {job.tags.map((t) => (
+                        <span key={t} className="rounded-full border border-line bg-panel2 px-2.5 py-0.5 text-xs text-mute">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
               )}
             </AnimatePresence>
           </motion.div>
