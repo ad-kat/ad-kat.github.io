@@ -1,4 +1,4 @@
-# Adri Katyayan — Portfolio
+# Adri Katyayan - Portfolio
 
 React + Vite + Tailwind + Framer Motion. 
 
@@ -13,28 +13,13 @@ Opens at `http://localhost:5173`.
 
 ## Edit content
 
-Everything text-based lives in one file: `src/data/data.js` — profile info, hero stats, experience, projects (with tags), publications, skills. Edit that file and the whole site updates. No need to touch component code unless to change layout/design.
+No need to touch component code unless to change layout/design. Everything text-based lives in `src/data/data.js`. Edit that file and the whole site updates. 
 
-To swap the downloadable resume, replace `public/resume.pdf` with your own file (keep the filename).
-
-## Deployed on Vercel: 
-
-1. ```bash
-   git init
-   git add .
-   git commit -m "portfolio site"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/portfolio.git
-   git push -u origin main
-   ```
-2. [vercel.com](https://vercel.com)--> sign in with GitHub (free).
-3.  **Add New --> Project**, select repo. Vercel auto-detects Vite (leave defaults) --> **Deploy**.
-4. You get a free URL like `your-portfolio.vercel.app` in ~1 minute. Every future `git push` auto-redeploys.
-5. Optional: add a custom domain later in Project Settings → Domains (domain itself costs ~$10/yr,
-   Vercel hosting stays free).
+To swap the downloadable resume, replace in the `/public` folder
 
 
-## Put it on LinkedIn- https://portfolio-mu-silk-33.vercel.app/
+
+## Deployment on Vercel: https://portfolio-mu-silk-33.vercel.app/ DISCONTINUED!!
 ## Stack
 
 - React 18 + Vite
