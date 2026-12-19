@@ -1,6 +1,15 @@
-# Adri Katyayan - Portfolio
+# Adri Katyayan - Personal Portfolio
 
-React + Vite + Tailwind + Framer Motion. 
+Source code for my personal portfolio website, live at ad-kat.github.io.
+Built to showcase my work across backend systems, AI infrastructure, cloud engineering, and academic research.
+
+
+## Tech Stack
+
+- Framework: React 18 + Vite
+- Styling: Tailwind CSS
+- Animations: Framer Motion
+- Deployment: GitHub Pages via GitHub Actions
 
 ## Run locally
 
@@ -11,18 +20,16 @@ npm run dev
 
 Opens at `http://localhost:5173`.
 
-## Edit content
+## Structure
 
-No need to touch component code unless to change layout/design. Everything text-based lives in `src/data/data.js`. Edit that file and the whole site updates. 
+- src/data/data.js - Experience, projects, publications, and skills data
+- src/components/ - UI sections and layout components
+- public/ - Static assets and downloadable resumes
 
-To swap the downloadable resume, replace in the `/public` folder
 
 
+## Deployment on Vercel: 
+https://portfolio-mu-silk-33.vercel.app/ 
 
-## Deployment on Vercel: https://portfolio-mu-silk-33.vercel.app/ DISCONTINUED!!
-## Stack
+DISCONTINUED!!
 
-- React 18 + Vite
-- Tailwind CSS (custom palette — see `tailwind.config.js`)
-- Framer Motion (boot sequence, scroll reveals, filter transitions)
-- Fonts: Space Grotesk (display), IBM Plex Sans (body), JetBrains Mono (data/labels)

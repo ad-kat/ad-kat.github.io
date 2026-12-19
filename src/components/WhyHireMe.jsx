@@ -34,7 +34,7 @@ const fits = [
 
 export default function WhyHireMe() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20">
+    <section id="contribute" className="mx-auto max-w-7xl px-6 py-20">
       <p className="text-xs font-semibold uppercase tracking-widest text-violet">what I bring</p>
 
       <h2 className="mt-2 max-w-7xl font-display text-3xl font-semibold text-ink sm:text-4xl">
@@ -52,7 +52,7 @@ export default function WhyHireMe() {
         {strengths.map((item) => (
           <div key={item.title} className="rounded-lg border border-line bg-panel p-6">
             <h3 className="font-display text-lg font-medium text-ink">{item.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-mute">{item.body}</p>
+            <p className="mt-2 text-base leading-relaxed text-mute">{item.body}</p>
           </div>
         ))}
       </div>
@@ -63,13 +63,13 @@ export default function WhyHireMe() {
           {fits.map((item) => (
             <div key={item.title} className="border-l-2 border-line pl-4">
               <h3 className="font-display text-lg font-medium text-ink">{item.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-mute">{item.body}</p>
+              <p className="mt-1 text-base leading-relaxed text-mute">{item.body}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <p className="mt-10 max-w-7xl border-t border-line pt-6 text-sm text-mute">
+      <p className="mt-10 max-w-7xl border-t border-line pt-6 text-base text-mute">
         As an MS Computer Science candidate graduating in May 2027, I bring hands-on experience building
         production software, AI infrastructure and performance-oriented systems. I am seeking software
         engineering opportunities where I can contribute to technically challenging products and take

@@ -12,16 +12,22 @@ import Footer from './components/Footer.jsx'
 export default function App() {
   return (
     <div className="min-h-screen bg-canvas font-body text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-violet focus:px-4 focus:py-2 focus:text-canvas"
+      >
+        Skip to main content
+      </a>
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <WhyHireMe />
-        <About />
-        <Experience />
         <Projects />
         <Hackathons />
-        <Publications />
+        <Experience />
+        <WhyHireMe />
         <Skills />
+        <About />
+        <Publications />
       </main>
       <Footer />
     </div>

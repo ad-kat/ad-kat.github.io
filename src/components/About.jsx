@@ -17,13 +17,13 @@ function Reveal({ children, className }) {
 
 export default function About() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20">
+    <section id="about" className="mx-auto max-w-7xl px-6 py-20">
       <Reveal>
         <p className="text-xs font-semibold uppercase tracking-widest text-orchid">background</p>
         <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
           About me
         </h2>
-        <p className="mt-2 text-mute">
+        <p className="mt-2 text-base leading-relaxed text-mute">
           I am an MS Computer Science candidate at Stony Brook University, graduating in May 2027, with experience building production AI systems, backend services, cloud applications and data infrastructure. At DevRev, I work on AI agent infrastructure, backend integrations, asynchronous processing and engineering automation. Previously, at Rystad Energy, I developed production data pipelines and optimized database performance. My graduate research at Stony Brook University involved multimodal audio and computer vision systems. Beyond professional experience, I enjoy building performance-oriented software, including low-latency matching engines, geospatial routing systems and cloud resource management platforms.
         </p>
       </Reveal>
@@ -36,8 +36,8 @@ export default function About() {
               {education.map((e) => (
                 <li key={e.school}>
                   <p className="font-display text-lg font-medium text-ink">{e.school}</p>
-                  <p className="text-sm text-mute">{e.degree}</p>
-                  <p className="mt-1 text-xs text-mute">
+                  <p className="text-base text-mute">{e.degree}</p>
+                  <p className="mt-1 text-sm text-mute">
                     {e.location} · {e.period}
                   </p>
                 </li>
@@ -56,7 +56,7 @@ export default function About() {
                   href={c.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-line bg-panel2 px-3 py-1.5 text-xs text-mute transition-colors hover:border-gold hover:text-gold"
+                  className="rounded-full border border-line bg-panel2 px-3 py-1.5 text-sm text-mute transition-colors hover:border-gold hover:text-gold"
                 >
                   {c.name}
                 </a>

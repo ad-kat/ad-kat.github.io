@@ -6,7 +6,7 @@ export default function Publications() {
     <section id="publications" className="mx-auto max-w-7xl px-6 py-20">
       <p className="text-xs font-semibold uppercase tracking-widest text-plum">research</p>
       <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">Research and Publications</h2>
-      <p className="mt-3 max-w-6xl text-sm text-mute">
+      <p className="mt-3 max-w-6xl text-base text-mute">
         Peer-reviewed research on tele-audiology and AI-assisted ear-disease screening, conducted in
         collaboration with an ENT research group in Lucknow, India.
       </p>
@@ -16,7 +16,7 @@ export default function Publications() {
           href={profile.orcid}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-mute transition-colors hover:border-violet hover:text-violet"
+          className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm text-mute transition-colors hover:border-violet hover:text-violet"
         >
           ORCID
         </a>
@@ -24,7 +24,7 @@ export default function Publications() {
           href={profile.researchgate}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-mute transition-colors hover:border-violet hover:text-violet"
+          className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm text-mute transition-colors hover:border-violet hover:text-violet"
         >
           ResearchGate
         </a>
@@ -46,22 +46,22 @@ export default function Publications() {
                 href={pub.doi}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 text-xs text-violet hover:underline"
+                className="shrink-0 text-sm text-violet underline underline-offset-2 hover:text-orchid"
               >
                 view doi
               </a>
             </div>
-            <p className="mt-1 text-xs text-mute">
+            <p className="mt-1 text-sm text-mute">
               {pub.venue} · {pub.date}
             </p>
             {pub.contribution && (
-              <p className="mt-2 text-sm text-mute">
+              <p className="mt-2 text-base text-mute">
                 <span className="text-xs font-semibold uppercase tracking-widest text-violet">My contribution. </span>
                 {pub.contribution}
               </p>
             )}
             {pub.summary && (
-              <p className="mt-2 text-sm text-mute leading-relaxed">{pub.summary}</p>
+              <p className="mt-2 text-base text-mute leading-relaxed">{pub.summary}</p>
             )}
           </motion.div>
         ))}

@@ -48,11 +48,11 @@ export default function Experience() {
               className="flex w-full items-start justify-between gap-3 text-left"
             >
               <div>
-                <p className="text-xs text-mute">{job.period}</p>
+                <p className="text-sm text-mute">{job.period}</p>
                 <h3 className="mt-0.5 font-display text-xl font-medium text-ink">{job.company}</h3>
-                <p className="text-xs text-orchid">{job.role} · {job.location}</p>
+                <p className="text-sm text-orchid">{job.role} · {job.location}</p>
               </div>
-              <span className="mt-2 shrink-0 text-xs text-mute select-none">
+              <span aria-hidden="true" className="mt-2 shrink-0 text-xs text-mute select-none">
                 {open[job.company] ? '▲' : '▼'}
               </span>
             </button>
@@ -69,8 +69,8 @@ export default function Experience() {
                 >
                   <ul className="mt-3 space-y-1.5">
                     {job.bullets.map((b) => (
-                      <li key={b} className="flex gap-2 text-sm text-mute">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-line" />
+                      <li key={b} className="flex gap-2 text-base text-mute">
+                        <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-line" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -78,7 +78,7 @@ export default function Experience() {
                   {job.tags && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {job.tags.map((t) => (
-                        <span key={t} className="rounded-full border border-line bg-panel2 px-2.5 py-0.5 text-xs text-mute">
+                        <span key={t} className="rounded-full border border-line bg-panel2 px-2.5 py-0.5 text-sm text-mute">
                           {t}
                         </span>
                       ))}

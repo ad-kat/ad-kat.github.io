@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 const links = [
-  { id: 'work', label: 'work' },
   { id: 'projects', label: 'projects' },
-  { id: 'publications', label: 'publications' },
+  { id: 'hackathons', label: 'hackathons' },
+  { id: 'work', label: 'experience' },
   { id: 'skills', label: 'skills' },
+  { id: 'about', label: 'about' },
+  { id: 'publications', label: 'research' },
   { id: 'contact', label: 'contact' },
 ]
 
@@ -31,13 +33,13 @@ export default function Nav() {
       scrolled || open ? 'bg-canvas border-b border-line' : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <nav aria-label="Primary" className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <a href="#top" className="flex items-center gap-2 text-sm font-semibold text-ink" onClick={() => setOpen(false)}>
           <img src="/crest.png" alt="" className="h-8 w-8 object-contain" />
           <span className="hidden sm:inline text-mute">adri-katyayan</span>
         </a>
 
-        <ul className="hidden items-center gap-6 text-xs font-medium uppercase tracking-wider text-mute md:flex">
+        <ul className="hidden items-center gap-6 text-sm font-medium uppercase tracking-wider text-mute md:flex">
           {links.map((l) => (
             <li key={l.id}>
               <a href={`#${l.id}`} className="transition-colors hover:text-ink">
