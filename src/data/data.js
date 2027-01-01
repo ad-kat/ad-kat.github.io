@@ -14,10 +14,10 @@ export const profile = {
 }
 
 export const engineeringMetrics = [
-  { value: '1.9M ops/sec', label: 'Matching engine benchmark' },
-  { value: '58%', label: 'Lower p95 database query latency' },
-  { value: '600K+', label: 'Index feeds processed' },
-  { value: 'Up to 500', label: 'Conversations audited per execution' },
+  { value: '1.9M', unit: 'ops/sec', label: 'Matching engine benchmark' },
+  { value: '58%', unit: 'lower', label: 'p95 database query latency' },
+  { value: '600K+', unit: 'feeds', label: 'Index feeds processed' },
+  { value: '500', unit: 'max', label: 'Conversations audited per execution' },
 ]
 
 export const education = [
@@ -40,15 +40,17 @@ export const experience = [
     company: 'DevRev',
     role: 'Member of Technical Staff (MTS) Intern',
     location: 'Palo Alto, CA',
-    period: 'Jun 2026 - Present',
-    tags: ['Python', 'LangGraph', 'Temporal', 'gRPC', 'AWS Bedrock', 'Claude API', 'Deepgram', 'NeonDB', 'Async Processing', 'Observability'],
+    period: 'Jun 2026 - Dec 2026',
+    tags: ['Python', 'LangGraph', 'Temporal', 'gRPC', 'AWS Bedrock', 'Claude API', 'Deepgram', 'NeonDB', 'React', 'Next.js', 'TypeScript', 'Observability'],
     bullets: [
-      'Resolved request-routing defects within DevRev\'s Neuron AI engine using Python, LangGraph, Temporal and gRPC, restoring accurate token accounting and cost attribution for extended-thinking model requests.',
-      'Strengthened automated LLM security auditing across up to 500 conversations per execution through parallel Claude API requests on AWS Bedrock, exponential-backoff retries and scheduled workflows.',
-      'Implemented a latency-aware asynchronous state machine coordinating request dispatch, tool execution and token streaming, eliminating UI flicker during multi-second AI agent interactions.',
-      'Co-led backend migration from NeonDB to DevRev\'s internal backend platform and integrated Deepgram speech-to-text and text-to-speech pipelines for real-time bidirectional voice interactions.',
-      'Designed and shipped an end-to-end diagnostic pipeline with console and network log capture, presigned artifact uploads, automated ticket creation and session-level trace correlation.',
-      'Automated customer usage monitoring, identifying monthly active-user declines exceeding 15% and three-month usage lows while routing actionable alerts through Slack and DevRev tickets.',
+      'Debugged and resolved request-routing defects in DevRev\'s Neuron AI engine built on Python, LangGraph, Temporal and gRPC, restoring accurate per-request token accounting and cost tracking for extended-thinking model traffic.',
+      'Co-led the backend migration from NeonDB to DevRev\'s internal backend platform, and integrated Deepgram speech-to-text and text-to-speech pipelines to enable 2-way real-time voice interactions.',
+      'Hardened an automated security-audit pipeline scanning up to 500 conversations per execution for system-prompt leakage, using batched parallel Claude API calls through AWS Bedrock, exponential-backoff retries and scheduled workflows.',
+      'Designed and shipped an end-to-end bug-reporting pipeline capturing console and network logs, with two-step presigned artifact uploads, automated ticket creation and session-based trace correlation through DevRev APIs.',
+      'Implemented a latency-aware asynchronous state machine coordinating 3 critical processing phases (request dispatch, tool execution and token streaming), eliminating UI flicker during multi-second agent interactions.',
+      'Built a scheduled usage-monitoring service across customer accounts, flagging monthly active-user drops above 15% and three-month lows; routed actionable alerts to Slack and DevRev tickets.',
+      'Shipped a public Kilmer Insights page powered by DevRev Q&As with curated Answer and Advice feeds, an archive, and cookie-based unique-visitor tracking that backfills verified email after sign-in.',
+      'Engineered an opt-in cross-session AI memory feature (React, Next.js, TypeScript, REST APIs) letting users import, edit and persist context from other AI tools, then share only differential memory with the assistant; integrated auth, input validation and automated tests.',
     ],
   },
   {
@@ -158,6 +160,7 @@ export const projects = [
     caseStudy: {
       video: '/case-studies/cloud/demo.mp4',
       poster: '/case-studies/cloud/demo.jpg',
+      gif: '/case-studies/cloud/demo.gif',
       videoAlt: 'Screen recording: authenticating with a JWT, creating resources and watching the live dashboard update.',
       diagrams: [
         { src: '/case-studies/cloud/architecture.svg', alt: 'Architecture diagram: a browser calls FastAPI, which contains routers, APScheduler, a pricing cache and Prometheus metrics, and connects to SQLite, the Azure Retail Pricing API and Prometheus.', caption: 'System architecture' },
@@ -192,6 +195,7 @@ export const projects = [
     caseStudy: {
       video: '/case-studies/lob/demo.mp4',
       poster: '/case-studies/lob/demo.jpg',
+      gif: '/case-studies/lob/demo.gif',
       videoAlt: 'Screen recording of the live order book dashboard showing trades and book updates streaming in.',
       diagrams: [
         { src: '/case-studies/lob/architecture.png', alt: 'System architecture: synthetic order flow from Yahoo Finance bars feeds a FastAPI server, which talks over stdin and stdout to the C++ order book and broadcasts events over WebSocket to a React dashboard.', caption: 'System architecture' },
@@ -222,6 +226,7 @@ export const projects = [
     caseStudy: {
       video: '/case-studies/routing/demo.mp4',
       poster: '/case-studies/routing/demo.jpg',
+      gif: '/case-studies/routing/demo.gif',
       videoAlt: 'Screen recording: routing in London and Manhattan, switching profile and algorithm, three alternative routes and an isochrone.',
       diagrams: [],
       decisions: [
@@ -253,6 +258,7 @@ export const projects = [
     caseStudy: {
       video: '/case-studies/clinical/demo.mp4',
       poster: '/case-studies/clinical/demo.jpg',
+      gif: '/case-studies/clinical/demo.gif',
       videoAlt: 'Screen recording of the dashboard analysing synthetic patients and showing flagged contradictions.',
       diagrams: [
         { src: '/case-studies/clinical/system_architecture.png', alt: 'System architecture of ClinicalContradiction: data pipeline, classifier gate, extraction, detectors, API and dashboard.', caption: 'System architecture' },

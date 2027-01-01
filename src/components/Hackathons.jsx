@@ -9,7 +9,7 @@ const GitHubIcon = () => (
 
 export default function Hackathons() {
   return (
-    <section id="hackathons" className="mx-auto max-w-7xl px-6 pb-20">
+    <section id="hackathons" className="mx-auto max-w-7xl px-5 pb-16 sm:px-6 sm:pb-20">
       <p className="text-xs font-semibold uppercase tracking-widest text-orchid">competitions</p>
       <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">Hackathons</h2>
 
@@ -21,24 +21,20 @@ export default function Hackathons() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.4, delay: i * 0.05 }}
-            className="rounded-lg border border-line bg-panel p-6 transition-colors hover:border-orchid/50"
+            className="min-w-0 rounded-[8px] border border-line bg-panel p-4 sm:p-6 transition-colors hover:border-orchid/50"
           >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-sm text-orchid">{h.domains}</p>
-                <div className="mt-0.5 flex items-center gap-2">
-                  <h3 className="font-display text-lg font-medium text-ink">{h.title}</h3>
-                  {h.github && (
-                    <a href={h.github} target="_blank" rel="noreferrer" aria-label={`${h.title} source on GitHub`} title="GitHub Repository" className="text-violet hover:text-ink transition-colors">
-                      <GitHubIcon />
-                    </a>
-                  )}
-                </div>
-              </div>
-              <span className="shrink-0 rounded-md border border-line bg-panel2 px-2 py-1 font-mono text-xs font-medium text-orchid whitespace-nowrap">
-                {h.event}
-              </span>
+            <p className="text-sm font-semibold text-orchid">{h.domains}</p>
+            <div className="mt-1 flex items-center gap-2">
+              <h3 className="font-display text-2xl font-bold leading-tight text-violet">{h.title}</h3>
+              {h.github && (
+                <a href={h.github} target="_blank" rel="noreferrer" aria-label={`${h.title} source on GitHub`} title="GitHub Repository" className="text-violet hover:text-ink">
+                  <GitHubIcon />
+                </a>
+              )}
             </div>
+            <span className="mt-2 inline-block max-w-full rounded-[9999px] border border-line bg-panel2 px-3 py-1 font-mono text-xs font-medium text-orchid">
+              {h.event}
+            </span>
 
             <p className="mt-2 text-base text-mute leading-relaxed">{h.description}</p>
 
@@ -49,7 +45,7 @@ export default function Hackathons() {
             <ul className="mt-4 space-y-1.5">
               {h.bullets.map((b) => (
                 <li key={b} className="flex gap-2 text-base text-mute">
-                  <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-line" />
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[9999px] bg-gold" />
                   <span>{b}</span>
                 </li>
               ))}

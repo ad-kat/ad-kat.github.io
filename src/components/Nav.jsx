@@ -1,94 +1,80 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { profile } from '../data/data.js'
 
 const links = [
-  { id: 'projects', label: 'projects' },
-  { id: 'hackathons', label: 'hackathons' },
-  { id: 'work', label: 'experience' },
-  { id: 'skills', label: 'skills' },
-  { id: 'about', label: 'about' },
-  { id: 'publications', label: 'research' },
-  { id: 'contact', label: 'contact' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'work', label: 'Experience' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact', hideOnMobile: true },
 ]
 
-const LinkedInIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-  </svg>
-)
+const resumes = [
+  { label: 'Software Engineering (SDE)', href: profile.resumeSDE, file: 'Resume_Adri_Katyayan_SDE.pdf' },
+  { label: 'AI / ML Engineering', href: profile.resumeAI, file: 'Resume_Adri_Katyayan_AI.pdf' },
+]
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const ref = useRef(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    if (!open) return
+    const onDown = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-      scrolled || open ? 'bg-canvas border-b border-line' : 'bg-transparent border-b border-transparent'
-      }`}
-    >
-      <nav aria-label="Primary" className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a href="#top" className="flex items-center gap-2 text-sm font-semibold text-ink" onClick={() => setOpen(false)}>
-          <img src="/crest.png" alt="" className="h-8 w-8 object-contain" />
-          <span className="hidden sm:inline text-mute">adri-katyayan</span>
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur">
+      <nav aria-label="Primary" className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-3 px-4 sm:h-[74px] sm:px-6">
+        <a href="#top" className="flex shrink-0 items-center gap-2.5 text-sm font-bold leading-tight text-violet" aria-label="Adri Katyayan, home">
+          <span className="flex h-10 w-10 items-center justify-center rounded-[9999px] bg-violet sm:h-12 sm:w-12">
+            <img src="/crest.png" alt="" className="h-7 w-7 object-contain sm:h-8 sm:w-8" />
+          </span>
+          <span className="hidden font-display text-lg sm:block">Adri<br />Katyayan</span>
         </a>
 
-        <ul className="hidden items-center gap-6 text-sm font-medium uppercase tracking-wider text-mute md:flex">
+        <ul className="flex items-center gap-3 text-xs font-semibold text-ink sm:gap-8 sm:text-sm">
           {links.map((l) => (
-            <li key={l.id}>
-              <a href={`#${l.id}`} className="transition-colors hover:text-ink">
+            <li key={l.id} className={l.hideOnMobile ? 'hidden md:block' : ''}>
+              <a href={`#${l.id}`} className="pb-1 hover:text-violet hover:underline hover:decoration-2 hover:underline-offset-8">
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div ref={ref} className="relative shrink-0">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-label="Toggle navigation menu"
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-line bg-panel text-ink md:hidden"
+            aria-haspopup="true"
+            className="rounded-[9999px] bg-violet px-4 py-2 text-xs font-semibold text-canvas sm:px-5 sm:text-sm"
           >
-            <span className="relative block h-3 w-4">
-              <span className={`absolute left-0 top-0 h-px w-4 bg-current transition-transform ${open ? 'translate-y-1.5 rotate-45' : ''}`} />
-              <span className={`absolute left-0 top-1.5 h-px w-4 bg-current transition-opacity ${open ? 'opacity-0' : ''}`} />
-              <span className={`absolute left-0 top-3 h-px w-4 bg-current transition-transform ${open ? '-translate-y-1.5 -rotate-45' : ''}`} />
-            </span>
+            Résumé <span aria-hidden="true">{open ? '▴' : '▾'}</span>
           </button>
+          {open && (
+            <div className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-line bg-panel shadow-lg">
+              {resumes.map((r) => (
+                <div key={r.href} className="border-b border-line p-4 last:border-b-0">
+                  <p className="text-sm font-bold text-ink">{r.label}</p>
+                  <p className="mt-0.5 font-mono text-xs text-mute">PDF</p>
+                  <div className="mt-3 flex gap-2">
+                    <a href={r.href} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="rounded-[9999px] bg-violet px-4 py-1.5 text-xs font-semibold text-canvas">View</a>
+                    <a href={r.href} download={r.file} onClick={() => setOpen(false)} className="rounded-[9999px] border border-violet px-4 py-1.5 text-xs font-semibold text-violet">Download</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.ul
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-line text-sm font-medium uppercase tracking-wider text-mute md:hidden"
-          >
-            {links.map((l) => (
-              <li key={l.id} className="border-b border-line last:border-b-0">
-                <a
-                  href={`#${l.id}`}
-                  onClick={() => setOpen(false)}
-                  className="block px-6 py-3 transition-colors hover:bg-panel hover:text-ink"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
     </header>
   )
 }

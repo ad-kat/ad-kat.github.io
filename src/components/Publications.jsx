@@ -1,5 +1,27 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { publications, profile } from '../data/data.js'
+
+function Contribution({ text }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="mt-2">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-3 border-t border-line pt-3 text-left sm:hidden"
+      >
+        <span className="text-xs font-semibold uppercase tracking-widest text-violet">My contribution</span>
+        <span aria-hidden="true" className="text-2xl font-light leading-none text-violet">{open ? '×' : '+'}</span>
+      </button>
+      <p className={`mt-2 text-base text-mute ${open ? 'block' : 'hidden'} sm:block`}>
+        <span className="hidden text-xs font-semibold uppercase tracking-widest text-violet sm:inline">My contribution. </span>
+        {text}
+      </p>
+    </div>
+  )
+}
 
 export default function Publications() {
   return (
@@ -16,7 +38,7 @@ export default function Publications() {
           href={profile.orcid}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm text-mute transition-colors hover:border-violet hover:text-violet"
+          className="rounded-[9999px] border border-line bg-panel px-3 py-1.5 text-sm text-mute transition-colors hover:border-violet hover:text-violet"
         >
           ORCID
         </a>
@@ -24,7 +46,7 @@ export default function Publications() {
           href={profile.researchgate}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm text-mute transition-colors hover:border-violet hover:text-violet"
+          className="rounded-[9999px] border border-line bg-panel px-3 py-1.5 text-sm text-mute transition-colors hover:border-violet hover:text-violet"
         >
           ResearchGate
         </a>
@@ -38,10 +60,10 @@ export default function Publications() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.4, delay: i * 0.05 }}
-            className="rounded-lg border border-line bg-panel p-6 transition-colors hover:border-violet/50"
+            className="rounded-[8px] border border-line bg-panel p-6 transition-colors hover:border-violet/50"
           >
             <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-              <h3 className="font-display text-base font-medium text-ink sm:text-lg">{pub.title}</h3>
+              <h3 className="font-display text-xl font-bold leading-snug text-violet sm:text-2xl">{pub.title}</h3>
               <a
                 href={pub.doi}
                 target="_blank"
@@ -54,12 +76,7 @@ export default function Publications() {
             <p className="mt-1 text-sm text-mute">
               {pub.venue} · {pub.date}
             </p>
-            {pub.contribution && (
-              <p className="mt-2 text-base text-mute">
-                <span className="text-xs font-semibold uppercase tracking-widest text-violet">My contribution. </span>
-                {pub.contribution}
-              </p>
-            )}
+            {pub.contribution && <Contribution text={pub.contribution} />}
             {pub.summary && (
               <p className="mt-2 text-base text-mute leading-relaxed">{pub.summary}</p>
             )}

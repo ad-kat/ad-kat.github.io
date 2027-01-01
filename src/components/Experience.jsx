@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { experience } from '../data/data.js'
 
 const DEFAULT_OPEN = new Set(['DevRev'])
@@ -40,7 +40,7 @@ export default function Experience() {
             transition={{ duration: 0.5, delay: i * 0.05 }}
             className="relative pb-8 pl-8 last:pb-0"
           >
-            <span className="absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full border-2 border-canvas bg-violet" />
+            <span className="absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-[9999px] border-2 border-canvas bg-violet" />
 
             <button
               onClick={() => toggle(job.company)}
@@ -57,20 +57,11 @@ export default function Experience() {
               </span>
             </button>
 
-            <AnimatePresence initial={false}>
-              {open[job.company] && (
-                <motion.div
-                  key="body"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="overflow-hidden"
-                >
+            <div className={open[job.company] ? 'block' : 'hidden'}>
                   <ul className="mt-3 space-y-1.5">
                     {job.bullets.map((b) => (
                       <li key={b} className="flex gap-2 text-base text-mute">
-                        <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-line" />
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[9999px] bg-gold" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -78,15 +69,13 @@ export default function Experience() {
                   {job.tags && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {job.tags.map((t) => (
-                        <span key={t} className="rounded-full border border-line bg-panel2 px-2.5 py-0.5 text-sm text-mute">
+                        <span key={t} className="rounded-[9999px] border border-line bg-panel2 px-2.5 py-0.5 text-sm text-mute">
                           {t}
                         </span>
                       ))}
                     </div>
                   )}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            </div>
           </motion.div>
         ))}
       </div>

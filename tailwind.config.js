@@ -18,7 +18,7 @@ export default {
         gold: 'rgb(var(--c-gold) / <alpha-value>)',
         'gold-soft': 'rgb(var(--c-gold-soft) / <alpha-value>)',
       },
-      borderRadius: { md: '0', lg: '0', full: '0' },
+      borderRadius: { md: '0', lg: '0', full: '9999px' },
       fontFamily: {
         display: ['"Times New Roman"', 'Times', 'serif'],
         body: ['Inter', 'system-ui', 'sans-serif'],

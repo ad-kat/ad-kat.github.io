@@ -34,7 +34,7 @@ const fits = [
 
 export default function WhyHireMe() {
   return (
-    <section id="contribute" className="mx-auto max-w-7xl px-6 py-20">
+    <section id="contribute" className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20">
       <p className="text-xs font-semibold uppercase tracking-widest text-violet">what I bring</p>
 
       <h2 className="mt-2 max-w-7xl font-display text-3xl font-semibold text-ink sm:text-4xl">
@@ -49,10 +49,11 @@ export default function WhyHireMe() {
       </p>
 
       <div className="mt-10 grid gap-5 md:grid-cols-3">
-        {strengths.map((item) => (
-          <div key={item.title} className="rounded-lg border border-line bg-panel p-6">
-            <h3 className="font-display text-lg font-medium text-ink">{item.title}</h3>
-            <p className="mt-2 text-base leading-relaxed text-mute">{item.body}</p>
+        {strengths.map((item, i) => (
+          <div key={item.title} className="rounded-3xl border border-line bg-panel p-6 shadow-sm sm:p-7">
+            <span className="font-display text-3xl font-bold italic text-gold">{String(i + 1).padStart(2, '0')}</span>
+            <h3 className="mt-2 font-display text-xl font-bold leading-snug text-violet">{item.title}</h3>
+            <p className="mt-3 text-base leading-relaxed text-mute">{item.body}</p>
           </div>
         ))}
       </div>
@@ -61,8 +62,8 @@ export default function WhyHireMe() {
         <p className="text-xs font-semibold uppercase tracking-widest text-pink">where I can contribute</p>
         <div className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {fits.map((item) => (
-            <div key={item.title} className="border-l-2 border-line pl-4">
-              <h3 className="font-display text-lg font-medium text-ink">{item.title}</h3>
+            <div key={item.title} className="rounded-2xl border border-line bg-canvas p-5">
+              <h3 className="font-display text-lg font-bold text-violet">{item.title}</h3>
               <p className="mt-1 text-base leading-relaxed text-mute">{item.body}</p>
             </div>
           ))}
